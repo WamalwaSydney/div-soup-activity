@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Article Title – Example Site</title>
+    <style>
+        /* Visually-hidden utility for accessible labels */
+        .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+        /* Skip link */
+        .skip-link { position: absolute; left: -999px; top: 0; background: #fff; border: 2px solid #000; padding: .5rem 1rem; z-index: 1000; }
+        .skip-link:focus { left: 0.5rem; top: 0.5rem; }
+
+        body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial, sans-serif; line-height: 1.6; margin: 0; }
+        header, main, footer { padding: 1rem; }
+        header { border-bottom: 1px solid #e5e5e5; }
+        .layout { display: grid; grid-template-columns: 1fr; gap: 2rem; max-width: 1000px; margin: 0 auto; }
+        @media (min-width: 900px) { .layout { grid-template-columns: 3fr 1fr; } }
+        figure { margin: 0; }
+        figcaption { font-size: 0.9rem; color: #555; }
+        aside { border-left: 1px solid #eee; padding-left: 1rem; }
+        nav a { margin-right: 1rem; }
+        blockquote { margin: 1rem; padding-left: 1rem; border-left: 4px solid #ddd; font-style: italic; }
+        .related-list { list-style: none; padding: 0; margin: 0; }
+        .related-list li { margin-bottom: 1rem; }
+        .card-article { border: 1px solid #eee; padding: .75rem; border-radius: .5rem; }
+    </style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header>
+    <div class="site-branding">
+        <p class="visually-hidden" id="site-desc">Example Site – Accessible, semantic demo</p>
+        <h1><a href="/">Example Site</a></h1>
+    </div>
+
+    <nav aria-label="Primary">
+        <a href="#news">News</a>
+        <a href="#features">Features</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<div class="layout">
+    <main id="main">
+        <article>
+            <header>
+                <h2>Designing with Semantic HTML</h2>
+                <p><time datetime="2025-09-03">September 3, 2025</time> · by <a href="#author">Alex Doe</a></p>
+            </header>
+
+            <figure>
+                <img src="hero.jpg" alt="Developer arranging HTML elements into meaningful sections"
+                     style="width: 300px; border-radius: 12px;" />
+                <figcaption>Semantic landmarks help users and assistive tech navigate pages efficiently.</figcaption>
+            </figure>
+
+            <section aria-labelledby="intro-heading">
+                <h3 id="intro-heading">Why semantics matter</h3>
+                <p>Semantic HTML improves accessibility, SEO, and maintainability. Screen reader users can jump between landmarks like <code>header</code>, <code>main</code>, and <code>footer</code>, while developers understand intent without relying on class names.</p>
+            </section>
+
+            <section aria-labelledby="quote-heading">
+                <h3 id="quote-heading">Pull quote</h3>
+                <blockquote cite="https://www.w3.org/TR/html-aria/">
+                    “Use native HTML elements whenever possible; they provide built-in semantics and accessibility behaviors.”
+                    <footer>— <cite>W3C HTML Accessibility API Mappings</cite></footer>
+                </blockquote>
+            </section>
+
+            <section aria-labelledby="details-heading">
+                <h3 id="details-heading">Core patterns used here</h3>
+                <ul>
+                    <li>Single <code>&lt;main&gt;</code> landmark per page.</li>
+                    <li>Navigation labeled with <code>aria-label</code> for an accessible name.</li>
+                    <li>Hero media wrapped in <code>&lt;figure&gt;</code> with <code>&lt;figcaption&gt;</code>.</li>
+                    <li>Related content grouped in a dedicated section with a heading and list.</li>
+                    <li>Sidebar content moved to <code>&lt;aside&gt;</code> and form controls have visible labels.</li>
+                </ul>
+            </section>
+
+            <section aria-labelledby="related-heading">
+                <h3 id="related-heading">Related articles</h3>
+                <ul class="related-list">
+                    <li>
+                        <article class="card-article">
+                            <h4><a href="#">Landmarks 101: header, main, footer</a></h4>
+                            <p>A quick primer on document regions and how AT uses them.</p>
+                        </article>
+                    </li>
+                    <li>
+                        <article class="card-article">
+                            <h4><a href="#">When to use section vs. div</a></h4>
+                            <p>Guidance on choosing the right element for meaning and structure.</p>
+                        </article>
+                    </li>
+                    <li>
+                        <article class="card-article">
+                            <h4><a href="#">Accessible forms: labels, names, and roles</a></h4>
+                            <p>Ensure every control has a programmatic and visible label.</p>
+                        </article>
+                    </li>
+                </ul>
+            </section>
+
+            <footer>
+                <p>Filed under <a href="#semantics">Semantics</a> · <a href="#a11y">Accessibility</a></p>
+            </footer>
+        </article>
+    </main>
+
+    <aside aria-label="Sidebar">
+        <section aria-labelledby="search-heading">
+            <h2 id="search-heading">Search</h2>
+            <form action="/search" method="get" role="search">
+                <div>
+                    <label for="q">Search the site</label>
+                    <input id="q" name="q" type="search" />
+                    <button type="submit">Search</button>
+                </div>
+            </form>
+        </section>
+
+        <section aria-labelledby="about-heading">
+            <h2 id="about-heading">About this site</h2>
+            <p>We publish tutorials and best practices for building accessible, semantic web experiences.</p>
+        </section>
+
+        <section aria-labelledby="topics-heading">
+            <h2 id="topics-heading">Popular topics</h2>
+            <ul>
+                <li><a href="#">ARIA and native HTML</a></li>
+                <li><a href="#">Form accessibility</a></li>
+                <li><a href="#">Document structure</a></li>
+            </ul>
+        </section>
+    </aside>
+</div>
+
+<footer>
+    <nav aria-label="Footer">
+        <a href="#privacy">Privacy</a>
+        <a href="#terms">Terms</a>
+        <a href="#contact">Contact</a>
+    </nav>
+    <p>&copy; <time datetime="2025">2025</time> Example Site.</p>
+</footer>
+</body>
+</html>
